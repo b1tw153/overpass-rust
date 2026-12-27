@@ -164,6 +164,16 @@ work with overpass-rust; the README lists where the answers differ.
 - A query that waits for its client because `serve --spool-max` is used up goes
   on when another answer frees some of it. Before, only its own client woke it.
 
+## 0.4.1 (2026-12-26)
+
+### Fixes
+
+- The memory limit counts every set that a query keeps while other statements
+  run: the elements that `foreach` and `for` still have to go through, the left
+  side of a difference, and what `[diff:]`, `[adiff:]` and `compare()` keep until
+  the end. Before, a short query with nested `foreach` could take many times its
+  limit. It now stops with the error "Query run out of memory".
+
 ## 0.4.0 (2026-12-23)
 
 ### New
